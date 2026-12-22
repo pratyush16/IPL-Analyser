@@ -1,6 +1,6 @@
 from flask import Flask, jsonify, request
 from flask_cors import CORS
-from data_processor import DataProcessor, FULL_TO_SHORT
+from data_processor import DataProcessor, normalize_player_name
 import os
 import json
 
@@ -47,7 +47,7 @@ def get_players():
 @app.route('/api/stats/<player_name>', methods=['GET'])
 def get_stats(player_name):
     try:
-        player_name = FULL_TO_SHORT.get(player_name, player_name)
+        player_name = normalize_player_name(player_name)
         season = request.args.get('season', 'All Seasons')
         stats = processor.get_player_stats(player_name, season=season)
         if not stats:
@@ -59,7 +59,7 @@ def get_stats(player_name):
 @app.route('/api/matches/<player_name>', methods=['GET'])
 def get_matches(player_name):
     try:
-        player_name = FULL_TO_SHORT.get(player_name, player_name)
+        player_name = normalize_player_name(player_name)
         season = request.args.get('season', 'All Seasons')
         matches = processor.get_recent_matches(player_name, season=season)
         return jsonify(matches)
@@ -69,7 +69,7 @@ def get_matches(player_name):
 @app.route('/api/phase-stats/<player_name>', methods=['GET'])
 def get_phase_stats(player_name):
     try:
-        player_name = FULL_TO_SHORT.get(player_name, player_name)
+        player_name = normalize_player_name(player_name)
         season = request.args.get('season', 'All Seasons')
         phase_stats = processor.get_player_phase_stats(player_name, season=season)
         return jsonify(phase_stats)
@@ -79,7 +79,7 @@ def get_phase_stats(player_name):
 @app.route('/api/bowler-stats/<player_name>', methods=['GET'])
 def get_bowler_stats(player_name):
     try:
-        player_name = FULL_TO_SHORT.get(player_name, player_name)
+        player_name = normalize_player_name(player_name)
         season = request.args.get('season', 'All Seasons')
         bowler_stats = processor.get_player_bowler_stats(player_name, season=season)
         return jsonify(bowler_stats)
@@ -89,7 +89,7 @@ def get_bowler_stats(player_name):
 @app.route('/api/overs-stats/<player_name>', methods=['GET'])
 def get_overs_stats(player_name):
     try:
-        player_name = FULL_TO_SHORT.get(player_name, player_name)
+        player_name = normalize_player_name(player_name)
         season = request.args.get('season', 'All Seasons')
         overs_stats = processor.get_player_overs_stats(player_name, season=season)
         return jsonify(overs_stats)
@@ -99,7 +99,7 @@ def get_overs_stats(player_name):
 @app.route('/api/shot-map/<player_name>', methods=['GET'])
 def get_shot_map(player_name):
     try:
-        player_name = FULL_TO_SHORT.get(player_name, player_name)
+        player_name = normalize_player_name(player_name)
         season = request.args.get('season', 'All Seasons')
         shot_map_data = processor.get_player_shot_map(player_name, season=season)
         return jsonify(shot_map_data)
@@ -168,7 +168,7 @@ def get_team_squad(team_code):
             return jsonify({"error": f"Team '{team_code}' not found"}), 404
         squad = []
         for player_raw in teams_squads[team_code]:
-            db_name = FULL_TO_SHORT.get(player_raw, player_raw)
+            db_name = normalize_player_name(player_raw)
             squad.append({
                 "displayName": player_raw,
                 "dbName": db_name

@@ -176,6 +176,128 @@ FULL_TO_SHORT = {
     "Sai Sudarshan": "Sai Sudharsan"
 }
 
+# Canonical mapping to merge historical short names & 2026 variants into each player's 2026 full name
+CANONICAL_NAMES = {
+    # 3-way splits, spelling & spacing variants
+    "PD Salt": "Philip Salt",
+    "Phil Salt": "Philip Salt",
+    "Nithish Kumar Reddy": "Nitish Kumar Reddy",
+    "Nitish Reddy": "Nitish Kumar Reddy",
+    "M Shahrukh Khan": "Shahrukh Khan",
+    "P Simran Singh": "Prabhsimran Singh",
+    "B Sai Sudharsan": "Sai Sudharsan",
+    "M Prasidh Krishna": "Prasidh Krishna",
+    "MD Shanaka": "Dasun Shanaka",
+    "CV Varun": "Varun Chakaravarthy",
+    "R Sai Kishore": "Ravisrinivasan Sai Kishore",
+    "Sai Kishore": "Ravisrinivasan Sai Kishore",
+    "V Suryavanshi": "Vaibhav Sooryavanshi",
+    "Vaibhav Suryavanshi": "Vaibhav Sooryavanshi",
+    "YBK Jaiswal": "Yashasvi Jaiswal",
+
+    # Batters & all-rounders (historical short code -> 2026 full name)
+    "AF Milne": "Adam Milne",
+    "AK Markram": "Aiden Markram",
+    "AJ Hosein": "Akeal Hosein",
+    "A Raghuvanshi": "Angkrish Raghuvanshi",
+    "A Nortje": "Anrich Nortje",
+    "A Kamboj": "Anshul Kamboj",
+    "AS Roy": "Anukul Roy",
+    "AA Kulkarni": "Arshin Kulkarni",
+    "A Badoni": "Ayush Badoni",
+    "A Mhatre": "Ayush Mhatre",
+    "B Kumar": "Bhuvneshwar Kumar",
+    "C Green": "Cameron Green",
+    "C Bosch": "Corbin Bosch",
+    "DA Miller": "David Miller",
+    "DL Chahar": "Deepak Chahar",
+    "D Brevis": "Dewald Brevis",
+    "DS Rathi": "Digvesh Singh Rathi",
+    "D Ferreira": "Donovan Ferreira",
+    "FA Allen": "Finn Allen",
+    "GD Phillips": "Glenn Phillips",
+    "HV Patel": "Harshal Patel",
+    "JG Bethell": "Jacob Bethell",
+    "J Overton": "Jamie Overton",
+    "JO Holder": "Jason Holder",
+    "JJ Bumrah": "Jasprit Bumrah",
+    "JD Unadkat": "Jaydev Unadkat",
+    "JM Sharma": "Jitesh Sharma",
+    "JC Archer": "Jofra Archer",
+    "JR Hazlewood": "Josh Hazlewood",
+    "JP Inglis": "Josh Inglis",
+    "K Rabada": "Kagiso Rabada",
+    "KK Nair": "Karun Nair",
+    "KA Jamieson": "Kyle Jamieson",
+    "LS Livingstone": "Liam Livingstone",
+    "L Ngidi": "Lungi Ngidi",
+    "M Tiwari": "Madhav Tiwari",
+    "MK Pandey": "Manish Pandey",
+    "M Jansen": "Marco Jansen",
+    "MP Stoinis": "Marcus Stoinis",
+    "MW Short": "Matthew Short",
+    "MR Marsh": "Mitchell Marsh",
+    "MJ Santner": "Mitchell Santner",
+    "MA Starc": "Mitchell Starc",
+    "N Wadhera": "Nehal Wadhera",
+    "N Pooran": "Nicholas Pooran",
+    "N Rana": "Nitish Rana",
+    "PJ Cummins": "Pat Cummins",
+    "Q de Kock": "Quinton de Kock",
+    "R Tewatia": "Rahul Tewatia",
+    "RA Bawa": "Raj Bawa",
+    "RM Patidar": "Rajat Patidar",
+    "RK Singh": "Rinku Singh",
+    "R Parag": "Riyan Parag",
+    "R Minz": "Robin Minz",
+    "R Shepherd": "Romario Shepherd",
+    "R Powell": "Rovman Powell",
+    "RD Gaikwad": "Ruturaj Gaikwad",
+    "RD Rickelton": "Ryan Rickelton",
+    "SN Khan": "Sarfaraz Khan",
+    "SN Thakur": "Shardul Thakur",
+    "SE Rutherford": "Sherfane Rutherford",
+    "SO Hetmyer": "Shimron Hetmyer",
+    "SB Dubey": "Shubham Dubey",
+    "SH Johnson": "Spencer Johnson",
+    "SP Narine": "Sunil Narine",
+    "TH David": "Tim David",
+    "TL Seifert": "Tim Seifert",
+    "TM Head": "Travis Head",
+    "TA Boult": "Trent Boult",
+    "T Stubbs": "Tristan Stubbs",
+    "TU Deshpande": "Tushar Deshpande",
+    "VG Arora": "Vaibhav Arora",
+    "VR Iyer": "Venkatesh Iyer",
+    "V Nigam": "Vipraj Nigam",
+    "WG Jacks": "Will Jacks",
+    "XC Bartlett": "Xavier Bartlett",
+
+    # Bowler-only 2026 splits
+    "KK Ahmed": "Khaleel Ahmed",
+    "K Khejroliya": "Kulwant Khejroliya",
+    "LH Ferguson": "Lockie Ferguson",
+    "MJ Suthar": "Manav Suthar",
+    "M Siddharth": "Manimaran Siddharth",
+    "M Pathirana": "Matheesha Pathirana",
+    "M Markande": "Mayank Markande",
+    "RD Chahar": "Rahul Chahar",
+    "YS Chahal": "Yuzvendra Chahal",
+}
+
+def normalize_player_name(name):
+    if pd.isna(name):
+        return name
+    cleaned = str(name).strip()
+    mapped = FULL_TO_SHORT.get(cleaned, cleaned)
+    return CANONICAL_NAMES.get(mapped, mapped)
+
+# Keep bowler styles working for both historical and canonical 2026 names
+BOWLER_STYLES_NORMALIZED = {
+    CANONICAL_NAMES.get(k.strip(), k.strip()): v
+    for k, v in BOWLER_STYLES.items()
+}
+
 OFFICIAL_CAREER_STATS = {
     'V Kohli': {
         "runs": 9336,
@@ -406,6 +528,11 @@ class DataProcessor:
             
             # Map dynamic 2026 schema to standard schema if it matches the new format
             s_df = self.map_df_schema(s_df, season_name)
+            
+            # Apply canonical 2026 player names across all seasons
+            for col in ('batter', 'bowler', 'player_out'):
+                if col in s_df.columns:
+                    s_df[col] = s_df[col].map(normalize_player_name)
             
             # Clean columns and pre-fill types per season
             s_df['runs_batter'] = pd.to_numeric(s_df['runs_batter'], errors='coerce').fillna(0).astype(int)
@@ -1156,6 +1283,8 @@ class DataProcessor:
 
         def classify_bowler(bowler_name):
             name_clean = str(bowler_name).strip()
+            if name_clean in BOWLER_STYLES_NORMALIZED:
+                return BOWLER_STYLES_NORMALIZED[name_clean]
             if name_clean in BOWLER_STYLES:
                 return BOWLER_STYLES[name_clean]
             return "Right-arm Pacer"
