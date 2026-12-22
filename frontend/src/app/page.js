@@ -41,6 +41,7 @@ export default function Dashboard() {
   const [seasonsList, setSeasonsList] = useState([]);
   const [selectedSeason, setSelectedSeason] = useState("All Seasons");
   const [playersList, setPlayersList] = useState([]);
+  const [allTimePlayers, setAllTimePlayers] = useState([]);
   const [selectedPlayer, setSelectedPlayer] = useState(null);
   const [playerStats, setPlayerStats] = useState(null);
   const [playerMatches, setPlayerMatches] = useState([]);
@@ -79,15 +80,16 @@ export default function Dashboard() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // 1. Fetch seasons and teams on mount with AbortController
+  // 1. Fetch seasons, teams, and all-time leaderboard on mount with AbortController
   useEffect(() => {
     const controller = new AbortController();
     async function fetchSeasonsAndTeams() {
       setTeamsLoading(true);
       try {
-        const [seasonsRes, teamsRes] = await Promise.all([
+        const [seasonsRes, teamsRes, allTimeRes] = await Promise.all([
           fetch(`${API_BASE_URL}/seasons`, { signal: controller.signal }),
           fetch(`${API_BASE_URL}/teams`, { signal: controller.signal }),
+          fetch(`${API_BASE_URL}/players?season=All%20Seasons`, { cache: "no-store", signal: controller.signal }),
         ]);
 
         if (!seasonsRes.ok) throw new Error("Failed to load seasons");
@@ -97,6 +99,11 @@ export default function Dashboard() {
         if (teamsRes.ok) {
           const teamsData = await teamsRes.json();
           setTeamsList(teamsData);
+        }
+
+        if (allTimeRes.ok) {
+          const allTimeData = await allTimeRes.json();
+          setAllTimePlayers(allTimeData);
         }
       } catch (err) {
         if (err.name !== "AbortError") {
@@ -259,7 +266,7 @@ export default function Dashboard() {
           {activeTab === "Dashboard" && (
             <DashboardView
               seasonsList={seasonsList}
-              playersList={playersList}
+              playersList={allTimePlayers}
               onSelectPlayer={(name) => {
                 setSelectedPlayer(name);
                 setSelectedSeason("All Seasons");
