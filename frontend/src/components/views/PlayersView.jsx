@@ -13,22 +13,22 @@ const GRADIENTS = [
 ];
 
 const DEFAULT_PLAYERS = [
-  { name: "V Kohli", runs: 8004 },
-  { name: "S Dhawan", runs: 6769 },
-  { name: "RG Sharma", runs: 6628 },
+  { name: "V Kohli", runs: 9336 },
+  { name: "RG Sharma", runs: 7329 },
+  { name: "S Dhawan", runs: 6768 },
   { name: "DA Warner", runs: 6565 },
+  { name: "KL Rahul", runs: 5815 },
   { name: "SK Raina", runs: 5528 },
-  { name: "MS Dhoni", runs: 5243 },
+  { name: "MS Dhoni", runs: 5439 },
+  { name: "AM Rahane", runs: 5367 },
+  { name: "SV Samson", runs: 5181 },
   { name: "AB de Villiers", runs: 5162 },
   { name: "CH Gayle", runs: 4965 },
   { name: "RV Uthappa", runs: 4952 },
   { name: "KD Karthik", runs: 4842 },
-  { name: "KL Rahul", runs: 4683 },
-  { name: "AM Rahane", runs: 4642 },
-  { name: "SV Samson", runs: 4419 },
-  { name: "F du Plessis", runs: 4571 },
-  { name: "AT Rayudu", runs: 4348 },
-  { name: "G Gambhir", runs: 4217 }
+  { name: "F du Plessis", runs: 4773 },
+  { name: "JC Buttler", runs: 4646 },
+  { name: "Shubman Gill", runs: 4598 },
 ];
 
 export default function PlayersView({

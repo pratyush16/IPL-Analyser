@@ -15,14 +15,14 @@ const BG_GRADIENTS = [
 ];
 
 const DEFAULT_LEGENDS = [
-  { name: "V Kohli", runs: 8004 },
-  { name: "S Dhawan", runs: 6769 },
-  { name: "RG Sharma", runs: 6628 },
+  { name: "V Kohli", runs: 9336 },
+  { name: "RG Sharma", runs: 7329 },
+  { name: "S Dhawan", runs: 6768 },
   { name: "DA Warner", runs: 6565 },
+  { name: "KL Rahul", runs: 5815 },
   { name: "SK Raina", runs: 5528 },
-  { name: "MS Dhoni", runs: 5243 },
-  { name: "AB de Villiers", runs: 5162 },
-  { name: "CH Gayle", runs: 4965 }
+  { name: "MS Dhoni", runs: 5439 },
+  { name: "AM Rahane", runs: 5367 },
 ];
 
 export default function DashboardView({
@@ -82,7 +82,7 @@ export default function DashboardView({
               </div>
               <div className="text-xs font-bold text-gray-400 uppercase tracking-wider mt-0.5">All-Time Top Batter</div>
               <div className="text-xs text-gray-500 mt-1 font-medium">
-                {topScorer ? `${topScorer.runs.toLocaleString()} runs` : "8,004 runs"}
+                {topScorer ? `${topScorer.runs.toLocaleString()} runs` : "9,336 runs"}
               </div>
             </div>
           </div>
