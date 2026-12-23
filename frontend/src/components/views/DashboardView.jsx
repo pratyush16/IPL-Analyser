@@ -40,32 +40,6 @@ export default function DashboardView({
 
   return (
     <div className="space-y-8 animate-[fadeIn_0.3s_ease-out]">
-      {/* Welcome Banner */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-blue-600 to-indigo-700 rounded-3xl p-8 text-white shadow-xl shadow-blue-500/10">
-        <div className="max-w-2xl relative z-10">
-          <span className="bg-blue-500/30 text-blue-200 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-blue-400/20">
-            Welcome to IPL Analyzer
-          </span>
-          <h2 className="text-3xl md:text-4xl font-extrabold mt-4 tracking-tight leading-tight">
-            In-Depth IPL Cricket Stats & Performance Analytics
-          </h2>
-          <p className="text-blue-100 mt-3 text-base font-medium leading-relaxed">
-            Explore batsman records, team performance timelines, strike rate breakdowns by game overs, bowler matchups, and phase-wise scoring analysis.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <button
-              onClick={onViewAllPlayers}
-              className="bg-white text-blue-700 hover:bg-blue-50 px-6 py-3.5 rounded-2xl font-bold text-sm shadow-md transition-all cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
-            >
-              Browse Player Catalog
-            </button>
-            <div className="text-xs text-blue-200 flex items-center font-semibold">
-              Tip: Use the search bar above to look up any cricketer instantly
-            </div>
-          </div>
-        </div>
-      </div>
-
       {/* Global Overview Grid */}
       <div>
         <h3 className="text-lg font-bold text-gray-800 mb-4 tracking-tight">System Overview</h3>
