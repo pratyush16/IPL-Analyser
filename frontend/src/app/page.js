@@ -245,12 +245,12 @@ export default function Dashboard() {
   );
 
   return (
-    <div className="min-h-screen bg-gray-50/50 flex">
+    <div className="min-h-screen bg-[#fafafa] flex">
       {/* Sidebar Navigation */}
       <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
 
       {/* Main Content Area */}
-      <div className="flex-1 md:pl-64 flex flex-col min-w-0">
+      <div className="flex-1 md:pl-60 flex flex-col min-w-0">
         {/* Top Header */}
         <Header
           allPlayers={playersList}

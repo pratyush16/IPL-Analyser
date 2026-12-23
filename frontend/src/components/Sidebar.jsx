@@ -2,87 +2,85 @@
 
 import React, { useState } from "react";
 import {
-  LayoutDashboard,
+  LayoutGrid,
   Users,
-  TrendingUp,
-  Menu
+  Shield,
+  Menu,
 } from "lucide-react";
 
 export default function Sidebar({ activeTab, setActiveTab }) {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
 
   const navItems = [
-    { name: "Dashboard", icon: LayoutDashboard },
+    { name: "Dashboard", icon: LayoutGrid },
     { name: "Players", icon: Users },
-    { name: "Teams", icon: TrendingUp },
+    { name: "Teams", icon: Shield },
   ];
 
   return (
     <>
-      {/* Mobile Menu Toggle Button */}
+      {/* Mobile Menu Toggle */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed top-4 left-4 z-50 p-2 rounded-lg bg-white border border-gray-100 shadow-md md:hidden hover:bg-gray-50 transition-colors"
+        aria-label="Toggle navigation"
+        className="fixed top-3 left-3 z-50 p-2 rounded-md bg-white border border-neutral-200 md:hidden hover:bg-neutral-50 transition-colors"
       >
-        <Menu className="h-5 w-5 text-gray-600" />
+        <Menu className="h-4 w-4 text-neutral-700" />
       </button>
 
-      {/* Sidebar Container */}
+      {/* Sidebar */}
       <aside
-        className={`fixed top-0 left-0 h-full bg-white border-r border-gray-100 flex flex-col z-40 transition-all duration-300 ${isOpen ? "w-64" : "w-0 md:w-20"
-          } overflow-hidden`}
+        className={`fixed top-0 left-0 h-full w-60 bg-white border-r border-neutral-200 flex flex-col z-40 transition-transform duration-200 md:translate-x-0 ${
+          isOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
       >
-        {/* Sidebar Header */}
-        <div className="h-20 flex items-center px-6 border-b border-gray-50 flex-shrink-0">
-          <div className="flex items-center gap-3">
-            {/* Custom Cricket Logo */}
-            <div className="h-10 w-10 rounded-full overflow-hidden shadow-md shadow-gray-200 border border-gray-100 flex-shrink-0 bg-gray-900 flex items-center justify-center">
-              <img
-                src="/logo.png"
-                alt="IPL Analyser Logo"
-                className="h-full w-full object-cover"
-              />
-            </div>
-            <span className={`font-bold text-xl text-gray-900 tracking-tight transition-opacity duration-300 ${isOpen ? "opacity-100" : "opacity-0 md:hidden"}`}>
-              IPL Analyzer
-            </span>
-          </div>
+        {/* Brand */}
+        <div className="h-14 flex items-center gap-2.5 px-5 border-b border-neutral-200 flex-shrink-0">
+          <img
+            src="/logo.png"
+            alt="IPL Analyser"
+            className="h-6 w-6 rounded-full object-cover border border-neutral-200 bg-neutral-900 flex-shrink-0"
+          />
+          <span className="font-semibold text-sm text-neutral-900 tracking-tight">
+            IPL Analyser
+          </span>
         </div>
 
-        {/* Navigation Items */}
-        <nav className="flex-1 py-6 px-4 space-y-1.5 overflow-y-auto">
-          {navItems.map((item, idx) => {
+        {/* Navigation */}
+        <nav className="flex-1 py-4 px-3 space-y-0.5 overflow-y-auto">
+          {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.name;
             return (
-              <a
-                key={idx}
-                href="#"
-                onClick={(e) => {
-                  e.preventDefault();
+              <button
+                key={item.name}
+                onClick={() => {
                   setActiveTab(item.name);
+                  setIsOpen(false);
                 }}
-                className={`flex items-center gap-3.5 px-4 py-3.5 rounded-xl font-medium text-sm transition-all duration-200 ${isActive
-                  ? "bg-blue-50/70 text-blue-600 border-l-4 border-blue-600 pl-3"
-                  : "text-gray-500 hover:text-gray-900 hover:bg-gray-50"
-                  }`}
+                className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-sm transition-colors cursor-pointer ${
+                  isActive
+                    ? "bg-neutral-100 text-neutral-900 font-medium"
+                    : "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50"
+                }`}
               >
-                <Icon className={`h-5 w-5 ${isActive ? "text-blue-600" : "text-gray-400 group-hover:text-gray-700"}`} />
-                <span className={`transition-opacity duration-300 ${isOpen ? "opacity-100" : "opacity-0 md:hidden"}`}>
-                  {item.name}
-                </span>
-              </a>
+                <Icon
+                  className={`h-4 w-4 ${
+                    isActive ? "text-neutral-900" : "text-neutral-400"
+                  }`}
+                />
+                <span>{item.name}</span>
+              </button>
             );
           })}
         </nav>
-
       </aside>
 
-      {/* Overlay for mobile drawer */}
+      {/* Mobile backdrop */}
       {isOpen && (
         <div
           onClick={() => setIsOpen(false)}
-          className="fixed inset-0 bg-black/10 z-30 md:hidden"
+          className="fixed inset-0 bg-black/20 z-30 md:hidden"
         />
       )}
     </>
