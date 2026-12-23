@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafafa;
-  --foreground: #171717;
+  --background: #f8fafc;
+  --foreground: #0f172a;
 }
 
 @theme inline {
@@ -19,6 +19,7 @@ body {
   overflow-x: hidden;
 }
 
+/* Custom scrollbar styling for a premium feel */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -29,12 +30,28 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d4d4d4;
+  background: #cbd5e1;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a3a3a3;
+  background: #94a3b8;
+}
+
+/* Page transitions & animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Hide Next.js dev indicator badge */
@@ -44,3 +61,4 @@ next-route-announcer,
 div[class*="next-dev-indicator"] {
   display: none !important;
 }
+
